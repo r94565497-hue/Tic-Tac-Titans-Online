@@ -46,6 +46,7 @@ io.on('connection', sock => {
   const sid = clean(sock.handshake.auth && sock.handshake.auth.sid, 64);
   if (!sid) return sock.disconnect(true);
   let lastMove = 0;
+  require('./gameRooms')(io, sock, sid);   // chess + ludo rooms
 
   // Reconnect: put the player back into the match they were in.
   const code0 = roomOf.get(sid), room0 = rooms.get(code0);

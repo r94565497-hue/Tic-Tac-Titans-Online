@@ -30,6 +30,9 @@ A `render.yaml` Blueprint file is included as a deployment starting point. To pu
 4. On browser/device B, open the same URL, enter the code, and join.
 5. Play by taking turns.
 
+## Online games
+Tic Tac Toe, Ludo (2 to 4 players) and Chess all use private five-character room codes. Chess and Ludo rules run on the server (`gameRooms.js`, `public/chess-rules.js`); the screens are in `public/games.js`. Chess auto-promotes pawns to queens.
+
 ## Included features
 - 3D Tic-Tac-Toe board
 - Online private rooms with five-character invite codes

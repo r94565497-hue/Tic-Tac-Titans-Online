@@ -59,7 +59,7 @@ button:disabled{filter:grayscale(.6);cursor:default}
   <button id="bTwo">Two players</button>
   <button id="bOnline">Online match</button>
   <div class="bar"><button class="alt" id="bDaily" style="min-width:0;font-size:17px">Daily</button><button class="alt" id="bShop" style="min-width:0;font-size:17px">Shop</button><button class="alt" id="bProf" style="min-width:0;font-size:17px">Profile</button><button class="alt" id="bSet" style="min-width:0;font-size:17px">Settings</button></div>
-  <p class="tag">Online rooms need a server and come in the next phase.</p>
+  <p class="tag"></p>
 </div>
 
 <div class="scr" id="levels">
@@ -411,6 +411,8 @@ $('bOnline').onclick=()=>{SFX.click();$('oCode').textContent='';$('oWait').textC
 $('oCreate').onclick=()=>{const s=net();if(!s)return;s.emit('create',{name:S.name,av:S.av},r=>{if(r&&r.code){$('oCode').textContent=r.code;$('oWait').textContent='Share this code. Waiting for a friend…'}else toast('Could not create a room')})};
 $('oJoin').onclick=()=>{const s=net();if(!s)return;s.emit('join',{code:$('oIn').value.trim().toUpperCase(),name:S.name,av:S.av},r=>{if(!r||!r.ok){SFX.error();toast(r&&r.error||'Could not join')}})};
 $('oShare').onclick=async()=>{const c=$('oCode').textContent;if(!c){toast('Create a room first');return}const t='Join my Tic Tac Titan room with code '+c+': '+location.origin;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Invite copied')}}catch(e){}};
+window.TTT={show,toast,S,SFX,net};
 refresh();
 })();
-</script></body></html>
+</script>
+<script src="/chess-rules.js"></script><script src="/games.js"></script></body></html>
